@@ -84,7 +84,10 @@ And we could also enable the Plot Reactance checkbox and see the resistor induct
 ## Testing an Inductor
 We can repeat the exercise with a 100mH ±5% inductor. Note for this particular part, ([TDK B82144A2106J000](https://www.digikey.com/en/products/detail/epcos-tdk-electronics/B82144A2106J000/3501347)) we can see the inductance is specified for 10 kHz.
 
- We'll start again at -40 dBV of drive and keep the 10 ohm sense, but this time we'll ask to see reactance:
+![image](https://github.com/user-attachments/assets/485e67a9-9375-4412-a498-36b4a2f74fdd)
+
+
+We'll start again at -40 dBV of drive and keep the 10 ohm sense, but this time we'll ask to see reactance:
 
 ![image](https://github.com/user-attachments/assets/c0e0ee74-881c-4f4a-bb34-8441fc163f71)
 
