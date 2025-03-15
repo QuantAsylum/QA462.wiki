@@ -108,11 +108,15 @@ And finally, with the ranges where we want them, let's look at the inductance pl
 ![image](https://github.com/user-attachments/assets/7c82afa2-6ae3-49f3-9986-a7b9dc5c07dc)
 
 ## Testing a Capacitor
-Using the same optimizations shown above, let's take a look at a 10nF ±1% cap. With -20 dBV of drive and 100Ω sense, we arrive the following:
+Using the same optimizations shown above, let's take a look at a 10nF ±1% cap, Kemet PN C410C103F3G5TA. Kemet specified the capacitance at 1 kHz (±50 Hz) and 1V drive voltage.
+
+![image](https://github.com/user-attachments/assets/5322b3e3-95cd-4cf9-8d04-51fdfd70d599)
+
+With -20 dBV of drive out of the analyzer (0 dBV drive out of the QA462 into the capacitor) and 100Ω sense, we arrive the following:
 
 ![image](https://github.com/user-attachments/assets/7ee0e776-15de-49d2-82e6-bb5766dd7504)
 
-And the impedance plot:
+And the impedance plot with the capacitance limits set to ±1%. Here we can see we're within the cap specs at 1 kHz, but the trace is very noisy primarily due to the very small reactance being measured. Note that at low frequencies, the capacitor impedance is nearly 200 kΩ, suggesting a 1000 ohm effective sense resistor might be beneficial in a future version. 
 
 ![image](https://github.com/user-attachments/assets/1df1002b-45d7-4645-9af4-88764fedebdc)
 
