@@ -77,7 +77,7 @@ We can zoom the axis of the impedance plot to ±1% and see just how clean the pl
 
 ![image](https://github.com/user-attachments/assets/84da6acc-0c66-4237-b5dc-3b5033c53638)
 
-And we could also enable the Plot Reactance checkbox and see the resistor inductance is around 200 nA
+And we could also enable the Plot Reactance checkbox and see the resistor inductance is around 200 nH
 
 ![image](https://github.com/user-attachments/assets/30628d01-b9d1-4c95-bdf1-f4565a512041)
 
