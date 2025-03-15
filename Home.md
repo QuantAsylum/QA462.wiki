@@ -90,6 +90,36 @@ Let's switch to the 100 ohm sense resistor. We'd expect the sense current to ris
 
 ![image](https://github.com/user-attachments/assets/8d1e5097-c11a-4680-8793-f2783f1ca4b0)
 
+From the above, we can see we can bump the drive voltage up 10 dB. That will result in the current increasing 10 dB, which will still be below the 0 dBV full scale input:
+
+![image](https://github.com/user-attachments/assets/d17edfb4-5718-4730-b2e2-b702f6ea324d)
+
+And finally, with the ranges where we want them, let's look at the inductance plot with the inductance limits set to the ±5 of the 10 mH inductor. And you can see at 10 kHz (where the inductor is specified) we're within the 5% window. 
+
+![image](https://github.com/user-attachments/assets/7c82afa2-6ae3-49f3-9986-a7b9dc5c07dc)
+
+## Testing a Capacitor
+Using the same optimizations shown above, let's take a look at a 10nF ±1% cap. With -20 dBV of drive and 100Ω sense, we arrive the following:
+
+![image](https://github.com/user-attachments/assets/7ee0e776-15de-49d2-82e6-bb5766dd7504)
+
+And the impedance plot:
+
+![image](https://github.com/user-attachments/assets/1df1002b-45d7-4645-9af4-88764fedebdc)
+
+And again for a 1uF ±20% we get the following using -10 dBV of drive and 1 ohm sense:
+
+![image](https://github.com/user-attachments/assets/7a6786db-945a-4419-b995-9bfc4694d167)
+
+And the resulting impedance plot is shown below. This particular cap (Wurth 860020672005) is rated at 1uF ±20% at 125 Hz.
+
+
+
+
+
+
+
+
 
 
 
