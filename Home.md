@@ -73,7 +73,13 @@ And the impedance trace appears as follows:
 
 ![image](https://github.com/user-attachments/assets/d87dba17-7c0f-4d83-a75b-747201da3b06)
 
-We can zoom the axis of the impedance plot to ±1% and see just how clean the plot is up to nearly 100 kHz.
+We can zoom the axis of the impedance plot to ±1% and see just how clean the plot is up to nearly 100 kHz. And the noise is well within 1% Y axis limits:
+
+![image](https://github.com/user-attachments/assets/84da6acc-0c66-4237-b5dc-3b5033c53638)
+
+And we could also enable the Plot Reactance checkbox and see the resistor inductance is around 200 nA
+
+![image](https://github.com/user-attachments/assets/30628d01-b9d1-4c95-bdf1-f4565a512041)
 
 ## Testing an Inductor
 We can repeat the exercise with a 100mH ±5% inductor. Note for this particular part, ([TDK B82144A2106J000](https://www.digikey.com/en/products/detail/epcos-tdk-electronics/B82144A2106J000/3501347)) we can see the inductance is specified for 10 kHz.
