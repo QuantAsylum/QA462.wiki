@@ -11,10 +11,27 @@ There is a ```MONITOR``` port that goes to the left channel of the analyzer. Thi
 
 ![image](https://github.com/user-attachments/assets/d7b63bb4-2347-45fb-859e-08cb1ef16f7e)
 
+Note the setup above doesn't have a ground that is actually tied to earth ground. An easy way to get that is to connect the output of the analyzer via BNC to the input of a scope. Most scopes that plug-in to the wall will have their BNC shells at ground. And this will help with power-line hum showing up in your measurements. 
+
 ### Current Sense Gain Selection
 The output current is sensed with a series resistor, and that differential voltage is then amplified by a laser-trimmed gain-of-50 instrumentation amp. On the top of the QA462 case, there's both a block diagram and table to help you understand the the application of the hardware:
 
 ![image](https://github.com/user-attachments/assets/6f4df290-1218-4f22-b916-95edff3634a0)
 
 From the table, you can see the suggested sense resistor for your approximate loads. It's important to note that the sense resistor noted on the front panel of the QA462 is an effective sense resistor. The actual sense resistor is 1/50th of the effective value, due to the instrumentation amplifier. So, in the 100Ω range, your output sense resistor is 2Ω, but the effective sense resistor is 100Ω.
+
+## Choosing your Input Ranges
+The aim in making an accurate measurement of an impedance depends a lot on your sense resistor selection and the input range selection on the analyzer. In general, you want to keep both readings (voltage and current) below 0 dBV. 
+
+### The QA40x ```MISC R, L and C Measurements``` Automated Test
+The plug-in well use for characterizing components is shown below:
+
+![image](https://github.com/user-attachments/assets/6256eb2c-b501-4d06-be18-422153da49b6)
+
+The options for this plug-in are shown below:
+
+![image](https://github.com/user-attachments/assets/899c0385-c7b4-4a79-8297-cfbe0af10cb9)
+
+For an unknown component, you need to think about drive current. The QA462 has ±1.5A of drive current, and if you aren't careful, you can easily destroy a component with too much drive. Start with a small drive voltage, and get a feeling for the currents involved before increasing. A good place to start might be -40 dBV. 
+
 
