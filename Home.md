@@ -32,6 +32,81 @@ The options for this plug-in are shown below:
 
 ![image](https://github.com/user-attachments/assets/899c0385-c7b4-4a79-8297-cfbe0af10cb9)
 
-For an unknown component, you need to think about drive current. The QA462 has ±1.5A of drive current, and if you aren't careful, you can easily destroy a component with too much drive. Start with a small drive voltage, and get a feeling for the currents involved before increasing. A good place to start might be -40 dBV. 
+For an unknown component, you need to think about drive current. The QA462 has ±1.5A of drive current, and if you aren't careful, you can easily destroy a component with too much drive. Start with a small drive voltage, and get a feeling for the currents involved before increasing. A good place to start might be -40 dBV, which after the QA462 gain will be about 300 mV.
+
+In preparation for the sweep, do the following:
+
+1) File -> New Settings. This puts the QA40x software and hardware in a known state. 
+2) Select the 192k sample rate
+3) On the QA462, ensure the ```ILIMIT``` is set to ```HI``` and the 1Ω ```ISENSE``` range is selected. 
+4) Attach a 10 ohm resistor to the ```OUTTPUT``` of the QA462
+
+We can then run the test with the following parameters. Note we're driving the QA462 at -40 dBV and we've specified the 1Ω sense resistor, and we've indicated the voltage input has been attenuated by -20 dB.
+
+![image](https://github.com/user-attachments/assets/e3b75635-094e-4d57-9a83-7ecc7b6038d5)
+
+Once the tests run, we'll see the following from the automated test. Note in the plot, we can see the correct value of the component, but it tends to show a lot of noise. 
+
+![image](https://github.com/user-attachments/assets/450c8894-da17-4f71-956e-8c4fdd180c20)
+
+Let's refer back to the main screen. Note what we see here is the current voltage are on top of each other (the right red trace is behind the blue trace). And this makes sense because we're using a 1 ohm sense resistor: The measured voltage is the same as the measured current. Note, too, that the attenuator is on.
+
+![image](https://github.com/user-attachments/assets/8a3ea8c1-1339-48f8-9875-e9f25b82db22)
+
+So, let's tighten up our last measurement. We know the resistor is approximately 10 ohms. And we know that 1V of drive into a 10 ohm resistor will be 100 mW, which this resistor can handle. So, let's drive the resistor at -5 dBV to back off a bit on the power. With the 20 dB of QA462 gain, that means -25 dBV of drive. We can expect the current will come in at -25 dBV too. And so, with both well below 0 dBV, we can switch to the 0 dBV range on the analyzer. 
+
+![image](https://github.com/user-attachments/assets/b0623260-7895-4085-8db5-050ae345ca6e)
+
+Now we run and we get the following impedance plot:
+
+![image](https://github.com/user-attachments/assets/82d84d58-d3b7-49ba-9cd6-8b9091d7d7a0)
+
+And the main window plot is as follows. Note the noise on the current sense is much improved. 
+
+![image](https://github.com/user-attachments/assets/92246b57-3b8b-46d4-a1a1-adbd77028e53)
+
+But we can improve things further. Note our current trace is -25 dBV below the 0 dBV full scale. If we shift to the 10Ω sense resistor (press the button on the QA462 to select it, and change the sense resistor option in the MISC RLC options dialog), we'd expect the current sense trace to improve by another 20 dB. And sure enough we can see the red current sense trace at around -5 dBV.
+
+![image](https://github.com/user-attachments/assets/6ca18549-d6ca-43c6-b6a6-b0dab50513b5)
+
+And the impedance trace appears as follows:
+
+![image](https://github.com/user-attachments/assets/d87dba17-7c0f-4d83-a75b-747201da3b06)
+
+We can zoom the axis of the impedance plot to ±1% and see just how clean the plot is up to nearly 100 kHz.
+
+## Testing an Inductor
+We can repeat the exercise with a 100mH ±5% inductor. Note for this particular part, ([TDK B82144A2106J000](https://www.digikey.com/en/products/detail/epcos-tdk-electronics/B82144A2106J000/3501347)) we can see the inductance is specified for 10 kHz.
+
+ We'll start again at -40 dBV of drive and keep the 10 ohm sense, but this time we'll ask to see reactance:
+
+![image](https://github.com/user-attachments/assets/c0e0ee74-881c-4f4a-bb34-8441fc163f71)
+
+The first run gives us the following. We can see the current at 100 Hz is -42 dBV, and 10X higher than actual because of the 10 ohm sense resistor. So, our first run has the current very low. Looking at the inductor, we might decide based on its size that we'd like to test at 10 mA, which is -40 dBV through a 1 sense resistor. But it'd also be -20 dBV through a 10 ohm sense resistor, and 0 dBV through the 100 ohm sense resistor. 
+
+![image](https://github.com/user-attachments/assets/da03a02b-a87b-46e9-8b1b-9d7c7ea88bee)
+
+Let's switch to the 100 ohm sense resistor. We'd expect the sense current to rise another 20 dB, and it does. But more importantly, the right side of the current sense is very clean:
+
+![image](https://github.com/user-attachments/assets/8d1e5097-c11a-4680-8793-f2783f1ca4b0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
