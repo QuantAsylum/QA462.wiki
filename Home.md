@@ -11,14 +11,14 @@ There is a ```MONITOR``` port that goes to the left channel of the analyzer. Thi
 
 ![image](https://github.com/user-attachments/assets/d7b63bb4-2347-45fb-859e-08cb1ef16f7e)
 
-Note the setup above doesn't have a ground that is actually tied to earth ground. An easy way to get that is to connect the output of the analyzer via BNC to the input of a scope. Most scopes that plug-in to the wall will have their BNC shells at ground. And this will help with power-line hum showing up in your measurements. 
+The setup above doesn't have a ground that is actually tied to earth ground. An easy way to get that is to connect the output of the analyzer via BNC to the input of a scope. Most scopes that plug-in to the wall will have their BNC shells at ground. And this will help with power-line hum showing up in your measurements. 
 
 ### Current Sense Gain Selection
 The output current is sensed with a series resistor, and that differential voltage is then amplified by a laser-trimmed gain-of-50 instrumentation amp. On the top of the QA462 case, there's both a block diagram and table to help you understand the the application of the hardware:
 
 ![image](https://github.com/user-attachments/assets/6f4df290-1218-4f22-b916-95edff3634a0)
 
-From the table, you can see the suggested sense resistor for your approximate loads. It's important to note that the sense resistor noted on the front panel of the QA462 is an effective sense resistor. The actual sense resistor is 1/50th of the effective value, due to the instrumentation amplifier. So, in the 100Ω range, your output sense resistor is 2Ω, but the effective sense resistor is 100Ω.
+From the table, you can see the suggested sense resistor for your approximate loads. It's important to understand the sense resistor noted on the front panel of the QA462 is an effective sense resistor. The actual sense resistor is 1/50th of the effective value, due to the instrumentation amplifier. So, in the 100Ω range, your output sense resistor is 2Ω, but the effective sense resistor is 100Ω.
 
 ## Choosing your Input Ranges
 The aim in making an accurate measurement of an impedance depends a lot on your sense resistor selection and the input range selection on the analyzer. In general, you want to keep both readings (voltage and current) below 0 dBV. 
@@ -41,11 +41,11 @@ In preparation for the sweep, do the following:
 3) On the QA462, ensure the ```ILIMIT``` is set to ```HI``` and the 1Ω ```ISENSE``` range is selected. 
 4) Attach a 10 ohm resistor to the ```OUTTPUT``` of the QA462
 
-We can then run the test with the following parameters. Note we're driving the QA462 at -40 dBV and we've specified the 1Ω sense resistor, and we've indicated the voltage input has been attenuated by -20 dB.
+We can then run the test with the following parameters. Here, we're driving the QA462 at -40 dBV and we've specified the 1Ω sense resistor, and we've indicated the voltage input has been attenuated by -20 dB.
 
 ![image](https://github.com/user-attachments/assets/e3b75635-094e-4d57-9a83-7ecc7b6038d5)
 
-Once the tests run, we'll see the following from the automated test. Note in the plot, we can see the correct value of the component, but it tends to show a lot of noise. 
+Once the tests run, we'll see the following from the automated test. In the plot, we can see the correct value of the component, but it tends to show a lot of noise. 
 
 ![image](https://github.com/user-attachments/assets/450c8894-da17-4f71-956e-8c4fdd180c20)
 
@@ -61,7 +61,7 @@ Now we run and we get the following impedance plot:
 
 ![image](https://github.com/user-attachments/assets/82d84d58-d3b7-49ba-9cd6-8b9091d7d7a0)
 
-And the main window plot is as follows. Note the noise on the current sense is much improved. 
+And the main window plot is as follows. The noise on the current sense is much improved. 
 
 ![image](https://github.com/user-attachments/assets/92246b57-3b8b-46d4-a1a1-adbd77028e53)
 
@@ -82,7 +82,7 @@ And we could also enable the Plot Reactance checkbox and see the resistor induct
 ![image](https://github.com/user-attachments/assets/30628d01-b9d1-4c95-bdf1-f4565a512041)
 
 ## Testing an Inductor
-We can repeat the exercise with a 100mH ±5% inductor. Note for this particular part, ([TDK B82144A2106J000](https://www.digikey.com/en/products/detail/epcos-tdk-electronics/B82144A2106J000/3501347)) we can see the inductance is specified for 10 kHz.
+We can repeat the exercise with a 100mH ±5% inductor. For this particular part, ([TDK B82144A2106J000](https://www.digikey.com/en/products/detail/epcos-tdk-electronics/B82144A2106J000/3501347)) we can see the inductance is specified for 10 kHz.
 
 ![image](https://github.com/user-attachments/assets/485e67a9-9375-4412-a498-36b4a2f74fdd)
 
@@ -116,7 +116,7 @@ With -20 dBV of drive out of the analyzer (0 dBV drive out of the QA462 into the
 
 ![image](https://github.com/user-attachments/assets/7ee0e776-15de-49d2-82e6-bb5766dd7504)
 
-And the impedance plot with the capacitance limits set to ±1%. Here we can see we're within the cap specs at 1 kHz, but the trace is very noisy primarily due to the very small reactance being measured. Note that at low frequencies, the capacitor impedance is nearly 200 kΩ, suggesting a 1000 ohm effective sense resistor might be beneficial in a future version. 
+And the impedance plot with the capacitance limits set to ±1%. Here we can see we're within the cap specs at 1 kHz, but the trace is very noisy primarily due to the very small reactance being measured. At low frequencies, the capacitor impedance is nearly 200 kΩ, suggesting a 1000 ohm effective sense resistor might be beneficial in a future version. 
 
 ![image](https://github.com/user-attachments/assets/1df1002b-45d7-4645-9af4-88764fedebdc)
 
@@ -125,6 +125,9 @@ And again for a 1uF ±20% we get the following using -10 dBV of drive and 1 ohm 
 ![image](https://github.com/user-attachments/assets/7a6786db-945a-4419-b995-9bfc4694d167)
 
 And the resulting impedance plot is shown below. This particular cap (Wurth 860020672005) is rated at 1uF ±20% at 125 Hz.
+
+![image](https://github.com/user-attachments/assets/94608cf9-994d-42d3-a0bd-e170573ae634)
+
 
 
 
